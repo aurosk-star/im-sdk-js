@@ -7,6 +7,10 @@
 
 [aurosk-IM](https://github.com/aurosk-star/aurosk-im) 客户端 SDK（TypeScript），适用于浏览器、React Native 与 Node.js 18+。封装会话获取与缓存、REST 请求、WebSocket 连接、心跳回复与断线重连。
 
+- 仓库地址：https://github.com/aurosk-star/im-sdk-js
+- 当前版本：`1.0.0`（Apache-2.0）
+- 相关仓库：[aurosk-im](https://github.com/aurosk-star/aurosk-im) · [im-sdk-go](https://github.com/aurosk-star/im-sdk-go) · [im-sdk-node](https://github.com/aurosk-star/im-sdk-node) · [im-sdk-php](https://github.com/aurosk-star/im-sdk-php)
+
 - 零运行时依赖
 - 通过 `fetchSession` 注入主程序会话接口，SDK 不依赖具体应用状态管理
 - 收到 401 / 业务码 `1000` 时自动强制刷新会话并重试一次，仍失败则触发 `onAuthError`
@@ -112,15 +116,13 @@ npm run build
 npm test
 ```
 
-## 生产包与发布
+## 生产包、版本与发版
 
-```bash
-npm pack        # 生成 aurosk-star-im-sdk-js-1.0.0.tgz（prepack 自动编译）
-```
-
-- GitHub Release 附件提供生产包 `im-sdk-js-1.0.0.tgz` 与 `SHA256SUMS`。
-- 发布 npm 需配置 `NPM_TOKEN` 后执行 `npm publish --access public`；CI 在 `v*` 标签触发 Release 流程。
-- 当前版本 `1.0.0`，遵循语义化版本。
+- 当前版本 `1.0.0`，遵循语义化版本；协议不兼容变更升级主版本号。
+- **普通 push / PR 只运行 CI 测试与构建，不会发版。**
+- 发版由 CI 完成：推送 `vX.Y.Z` 标签（或在 Actions 手动触发 `Release` 并填写版本号），CI 校验 tag 与 `package.json` 版本一致后执行测试、打包、生成 `SHA256SUMS`，创建/更新 GitHub Release 并上传资产。
+- 生产包：GitHub Release 资产 `im-sdk-js-X.Y.Z.tgz`；本地可用 `npm pack` 验证。
+- 发布 npm：在仓库 Secrets 配置 `NPM_TOKEN` 后，CI 发版时自动执行 `npm publish --access public`；未配置则跳过。
 
 ## 相关仓库
 
