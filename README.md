@@ -1,5 +1,11 @@
 # @aurosk-star/im-sdk-js
 
+[![CI](https://img.shields.io/github/actions/workflow/status/aurosk-star/im-sdk-js/ci.yml?branch=main&label=CI)](https://github.com/aurosk-star/im-sdk-js/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/aurosk-star/im-sdk-js?label=release&color=orange)](https://github.com/aurosk-star/im-sdk-js/releases)
+[![Downloads](https://img.shields.io/github/downloads/aurosk-star/im-sdk-js/total?label=downloads&color=blue)](https://github.com/aurosk-star/im-sdk-js/releases)
+[![npm version](https://img.shields.io/npm/v/@aurosk-star/im-sdk-js.svg)](https://www.npmjs.com/package/@aurosk-star/im-sdk-js)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 [aurosk-IM](https://github.com/aurosk-star/aurosk-im) 客户端 SDK（TypeScript），适用于浏览器、React Native 与 Node.js 18+。封装会话获取与缓存、REST 请求、WebSocket 连接、心跳回复与断线重连。
 
 - 零运行时依赖
@@ -102,10 +108,20 @@ interface IMSession {
 ## 构建与测试
 
 ```bash
-npm install
+npm ci          # 按 package-lock.json 安装依赖
 npm run build
 npm test
 ```
+
+## 生产包与发布
+
+```bash
+npm pack        # 生成 aurosk-star-im-sdk-js-1.0.0.tgz（prepack 自动编译）
+```
+
+- GitHub Release 附件提供生产包 `im-sdk-js-1.0.0.tgz` 与 `SHA256SUMS`。
+- 发布 npm 需配置 `NPM_TOKEN` 后执行 `npm publish --access public`；CI 在 `v*` 标签触发 Release 流程。
+- 当前版本 `1.0.0`，遵循语义化版本。
 
 ## 相关仓库
 

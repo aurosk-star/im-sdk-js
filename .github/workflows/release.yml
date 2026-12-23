@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm pack
+      - name: Prepare production package
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mv aurosk-star-im-sdk-js-*.tgz "im-sdk-js-${VERSION}.tgz"
+          sha256sum "im-sdk-js-${VERSION}.tgz" > SHA256SUMS
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" im-sdk-js-*.tgz SHA256SUMS --generate-notes
